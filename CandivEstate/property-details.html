@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View full property details, gallery, amenities, price, location and inspection options for a premium CANDIV Real Estate listing.">
+  <meta name="author" content="CANDIV Real Estate">
+  <meta name="theme-color" content="#071722">
+  <title>Luxury 5-Bedroom Duplex | CANDIV Real Estate</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:#071722; --navy2:#0b2735; --gold:#d6b46a; --gold-light:#f1d69a;
+      --cream:#f7f4ed; --paper:#fcfbf8; --white:#fff; --ink:#17242d; --muted:#6d7a82;
+      --line:rgba(9,35,48,.13); --success:#2f7d4a; --shadow:0 22px 65px rgba(7,23,34,.12);
+      --container:min(1240px,calc(100% - 40px)); --transition:260ms ease;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:"DM Sans",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+    a{color:inherit;text-decoration:none} img{display:block;width:100%}
+    button,input,select,textarea{font:inherit} button{cursor:pointer}
+    h1,h2,h3{font-family:"Cormorant Garamond",serif;line-height:1.05}
+    .container{width:var(--container);margin:auto}
+
+    .header{position:fixed;inset:0 0 auto;z-index:1000;transition:var(--transition);border-bottom:1px solid rgba(255,255,255,.13)}
+    .header.scrolled{background:rgba(7,23,34,.97);backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(0,0,0,.15)}
+    .nav{width:var(--container);margin:auto;min-height:88px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px}
+    .brand{display:inline-flex;flex-direction:column;width:max-content;color:var(--white)}
+    .brand-name{font-family:"Cormorant Garamond",serif;font-size:1.8rem;line-height:.9;letter-spacing:.15em;font-weight:700}
+    .brand-subtitle{color:var(--gold-light);font-size:.61rem;letter-spacing:.32em;text-transform:uppercase;margin-top:8px}
+    .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-links a{color:rgba(255,255,255,.86);text-transform:uppercase;letter-spacing:.11em;font-size:.72rem;font-weight:600;position:relative;padding:34px 0}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:23px;width:0;height:1px;background:var(--gold);transition:var(--transition)}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+    .nav-actions{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+    .saved-link{color:var(--white);font-size:.78rem}
+    .nav-cta{border:1px solid var(--gold);color:var(--white);padding:12px 18px;text-transform:uppercase;font-size:.68rem;letter-spacing:.12em}
+    .menu-toggle{display:none;color:var(--white);background:transparent;border:0;font-size:1.65rem}
+
+    .page-hero{padding:150px 0 48px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:white}
+    .breadcrumb{display:flex;gap:8px;flex-wrap:wrap;font-size:.72rem;color:rgba(255,255,255,.6);margin-bottom:22px}
+    .hero-grid{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+    .eyebrow{color:var(--gold-light);text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:700}
+    .page-hero h1{font-size:clamp(3rem,6vw,6rem);margin:12px 0}
+    .location{color:rgba(255,255,255,.7)}
+    .hero-price{font-family:"Cormorant Garamond",serif;font-size:2.7rem;color:var(--gold-light);white-space:nowrap}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+    .btn{min-height:48px;padding:0 19px;border:0;display:inline-flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.08em;font-size:.67rem;font-weight:700}
+    .btn.gold{background:var(--gold);color:var(--navy)}
+    .btn.outline{border:1px solid rgba(255,255,255,.25);color:white;background:transparent}
+
+    .gallery{padding:28px 0 0}
+    .gallery-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr;grid-template-rows:230px 230px;gap:10px}
+    .gallery-item{position:relative;overflow:hidden;background:#e8ecec}
+    .gallery-item:first-child{grid-row:1/3}
+    .gallery-item img{height:100%;object-fit:cover;transition:.5s}
+    .gallery-item:hover img{transform:scale(1.04)}
+    .gallery-view{position:absolute;right:14px;bottom:14px;background:rgba(7,23,34,.85);color:white;border:1px solid rgba(255,255,255,.2);padding:10px 13px;font-size:.67rem;text-transform:uppercase;letter-spacing:.08em}
+
+    .main-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:28px;padding:55px 0 90px;align-items:start}
+    .card{background:white;border:1px solid var(--line);box-shadow:0 12px 40px rgba(7,23,34,.06);margin-bottom:22px}
+    .card-head{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}
+    .card-head h2{font-size:1.9rem}
+    .card-body{padding:23px}
+    .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .summary-item{background:var(--cream);padding:17px}
+    .summary-item strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.5rem}
+    .summary-item span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+    .description p{color:var(--muted);margin-bottom:16px}
+    .amenities{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .amenity{padding:13px;border:1px solid var(--line);font-size:.79rem;background:#fbfbf8}
+    .document-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .doc{display:flex;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line)}
+    .doc span{font-size:.76rem;color:var(--muted)}
+    .video-wrap video{width:100%;max-height:480px;background:#000}
+    .map-box{height:360px;background:linear-gradient(135deg,#dfe6e8,#eff2f1);display:grid;place-items:center;text-align:center;padding:25px}
+    .map-box strong{font-family:"Cormorant Garamond",serif;font-size:2rem}
+    .map-box p{color:var(--muted);max-width:520px}
+
+    .sidebar{position:sticky;top:110px}
+    .agent-card{padding:22px}
+    .agent-top{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+    .agent-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover}
+    .agent-top h3{font-size:1.45rem}
+    .agent-top span{font-size:.72rem;color:var(--muted)}
+    .contact-list{display:grid;gap:9px;margin:16px 0}
+    .contact-list a{padding:11px;border:1px solid var(--line);font-size:.76rem}
+    .inspection-form{display:grid;gap:12px}
+    .inspection-form input,.inspection-form select,.inspection-form textarea{width:100%;border:1px solid var(--line);background:#fbfbf8;padding:12px;outline:none}
+    .inspection-form textarea{min-height:92px;resize:vertical}
+    .inspection-form button{height:48px;border:0;background:var(--navy);color:white;text-transform:uppercase;letter-spacing:.08em;font-size:.67rem;font-weight:700}
+    .form-status{font-size:.73rem;color:var(--success);min-height:18px}
+    .mortgage-card label{display:block;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:6px}
+    .mortgage-card input{width:100%;height:44px;border:1px solid var(--line);padding:0 11px;margin-bottom:11px}
+    .estimate{background:var(--cream);padding:14px;text-align:center}
+    .estimate strong{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;color:#8b672e}
+
+    .related{padding:85px 0;background:var(--cream)}
+    .section-label{color:#9d7434;text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:700}
+    .section-title{font-size:clamp(2.5rem,4.5vw,4.5rem);margin:12px 0 34px}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .property-card{background:white;border:1px solid var(--line);overflow:hidden}
+    .property-card img{height:230px;object-fit:cover}
+    .property-body{padding:19px}
+    .property-body h3{font-size:1.55rem;margin:7px 0}
+    .property-body p{font-size:.78rem;color:var(--muted)}
+    .property-footer{display:flex;justify-content:space-between;gap:12px;margin-top:15px}
+    .property-footer strong{color:#8b672e}
+
+    .lightbox{position:fixed;inset:0;background:rgba(4,16,24,.94);z-index:1300;display:none;align-items:center;justify-content:center;padding:25px}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:1100px;max-height:82vh;width:auto}
+    .lightbox button{position:absolute;border:0;background:rgba(255,255,255,.12);color:white}
+    .lightbox-close{right:24px;top:24px;width:48px;height:48px;font-size:1.5rem}
+    .lightbox-prev,.lightbox-next{top:50%;transform:translateY(-50%);width:50px;height:50px;font-size:2rem}
+    .lightbox-prev{left:24px} .lightbox-next{right:24px}
+
+    .footer{background:#041018;color:white;padding:78px 0 24px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:45px}
+    .footer-logo{width:190px;margin-bottom:20px}
+    .footer p,.footer li,.footer a{color:rgba(255,255,255,.67);font-size:.88rem}
+    .footer h4{color:var(--gold-light);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;margin-bottom:18px}
+    .footer ul{list-style:none;display:grid;gap:10px}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:55px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.52);font-size:.78rem}
+    .back-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border:0;background:var(--navy);color:white;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+    .back-top.visible{opacity:1;pointer-events:auto}
+
+    @media(max-width:1050px){
+      .nav{grid-template-columns:1fr auto}
+      .nav-links{position:fixed;top:88px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;background:var(--navy);padding:14px 20px 25px}
+      .nav-links.open{display:flex} .nav-links a{display:block;padding:16px 0}
+      .nav-actions{display:none} .menu-toggle{display:block}
+      .main-layout{grid-template-columns:1fr} .sidebar{position:static}
+      .gallery-grid{grid-template-columns:1.5fr 1fr;grid-template-rows:240px 240px}
+      .gallery-item:nth-child(4),.gallery-item:nth-child(5){display:none}
+      .related-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:700px){
+      :root{--container:min(100% - 26px,1240px)}
+      .hero-grid{grid-template-columns:1fr} .hero-price{font-size:2.2rem}
+      .gallery-grid{grid-template-columns:1fr;grid-template-rows:360px 180px}
+      .gallery-item:first-child{grid-row:auto} .gallery-item:nth-child(n+3){display:none}
+      .summary-grid{grid-template-columns:repeat(2,1fr)}
+      .amenities,.document-grid,.related-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr} .footer-bottom{flex-direction:column}
+    }
+    @media(max-width:500px){.footer-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="CANDIV Real Estate homepage">
+        <span class="brand-wordmark">
+          <span class="brand-name">CANDIV</span>
+          <span class="brand-subtitle">REAL ESTATE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Saved properties">♡</button>
+        <a class="btn btn-primary" href="contact.html">List Your Property</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><a href="properties.html">Properties</a><span>›</span><span>Luxury Duplex</span></div>
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Featured Building for Sale</span>
+            <h1>Luxury 5-Bedroom Duplex with BQ</h1>
+            <p class="location">New Owerri, Owerri, Imo State · Property Ref: CND-2048</p>
+            <div class="hero-actions">
+              <a class="btn gold" href="#inspection">Book Inspection</a>
+              <button class="btn outline" id="saveProperty" type="button">♡ Save Property</button>
+              <button class="btn outline" id="shareProperty" type="button">Share</button>
+            </div>
+          </div>
+          <div class="hero-price">₦165,000,000</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="container gallery-grid" id="gallery">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1400&q=88" alt="Luxury duplex exterior"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=86" alt="Luxury living room"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=86" alt="Modern dining area"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=86" alt="Premium bedroom"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=900&q=86" alt="Fitted kitchen"><button class="gallery-view" id="viewGallery">View All Photos</button></div>
+      </div>
+    </section>
+
+    <div class="container main-layout">
+      <div>
+        <section class="card">
+          <div class="card-head"><h2>Property Overview</h2><span>Verified Listing</span></div>
+          <div class="card-body summary-grid">
+            <div class="summary-item"><strong>5</strong><span>Bedrooms</span></div>
+            <div class="summary-item"><strong>6</strong><span>Bathrooms</span></div>
+            <div class="summary-item"><strong>620 sqm</strong><span>Land Size</span></div>
+            <div class="summary-item"><strong>4</strong><span>Parking Spaces</span></div>
+          </div>
+        </section>
+
+        <section class="card description">
+          <div class="card-head"><h2>Description</h2></div>
+          <div class="card-body">
+            <p>This professionally finished five-bedroom detached duplex offers generous living spaces, modern interiors, a fitted kitchen, en-suite bedrooms and a separate boys' quarters. The property is situated within a developed residential neighbourhood with good road access and essential services.</p>
+            <p>The ground floor contains a large living room, dining space, visitor's room, guest convenience and fitted kitchen. The upper floor includes spacious bedrooms, a family lounge, balconies and storage areas.</p>
+            <p>Prospective buyers are encouraged to carry out independent legal, survey and technical verification before completing the transaction.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Amenities & Features</h2></div>
+          <div class="card-body amenities">
+            <div class="amenity">Fully Fitted Kitchen</div><div class="amenity">All Rooms En-Suite</div><div class="amenity">Family Lounge</div>
+            <div class="amenity">Boys' Quarters</div><div class="amenity">CCTV Provision</div><div class="amenity">Security House</div>
+            <div class="amenity">Borehole & Water Storage</div><div class="amenity">Spacious Compound</div><div class="amenity">Balconies</div>
+            <div class="amenity">Interlocked Driveway</div><div class="amenity">Perimeter Fence</div><div class="amenity">Good Road Access</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Property Documentation</h2></div>
+          <div class="card-body document-grid">
+            <div class="doc"><strong>Title Document</strong><span>Deed of Assignment</span></div>
+            <div class="doc"><strong>Survey</strong><span>Registered Survey Plan</span></div>
+            <div class="doc"><strong>Planning</strong><span>Building Approval Available</span></div>
+            <div class="doc"><strong>Status</strong><span>Subject to Verification</span></div>
+          </div>
+        </section>
+
+        <section class="card video-wrap">
+          <div class="card-head"><h2>Property Video Tour</h2></div>
+          <div class="card-body">
+            <video controls poster="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85">
+              <source src="" type="video/mp4">
+              Your browser does not support HTML5 video.
+            </video>
+            <p style="color:var(--muted);font-size:.78rem;margin-top:10px">Add the property video file to the source element when the backend upload system is connected.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Location</h2></div>
+          <div class="map-box">
+            <div><strong>New Owerri, Imo State</strong><p>Exact coordinates and directions are shared with confirmed inspection clients. Replace this placeholder with Google Maps or OpenStreetMap integration during backend deployment.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="card agent-card">
+          <div class="agent-top">
+            <img class="agent-avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=85" alt="CANDIV property agent">
+            <div><h3>Daniel Okafor</h3><span>Senior Property Consultant</span></div>
+          </div>
+          <p style="color:var(--muted);font-size:.82rem">Contact the assigned consultant for property information, availability and inspection scheduling.</p>
+          <div class="contact-list">
+            <a href="tel:+2347071460320">Call: +234 707 146 0320</a>
+            <a href="mailto:candivgroup@gmail.com">Email: candivgroup@gmail.com</a>
+          </div>
+        </section>
+
+        <section class="card" id="inspection">
+          <div class="card-head"><h2>Book Inspection</h2></div>
+          <div class="card-body">
+            <form class="inspection-form" id="inspectionForm">
+              <input id="inspectionName" type="text" placeholder="Full name" required>
+              <input id="inspectionEmail" type="email" placeholder="Email address" required>
+              <input id="inspectionPhone" type="tel" placeholder="Phone number" required>
+              <input id="inspectionDate" type="date" required>
+              <select id="inspectionTime" required>
+                <option value="">Preferred time</option><option>9:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>3:00 PM</option>
+              </select>
+              <textarea id="inspectionMessage" placeholder="Additional message"></textarea>
+              <button type="submit">Request Inspection</button>
+              <div class="form-status" id="inspectionStatus"></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="card mortgage-card">
+          <div class="card-head"><h2>Payment Estimate</h2></div>
+          <div class="card-body">
+            <label>Property Price (₦)</label><input id="calcPrice" type="number" value="165000000">
+            <label>Deposit (%)</label><input id="calcDeposit" type="number" value="30" min="0" max="100">
+            <label>Payment Period (Months)</label><input id="calcMonths" type="number" value="24" min="1">
+            <div class="estimate"><span>Estimated monthly balance</span><strong id="monthlyEstimate">₦0</strong></div>
+            <p style="font-size:.69rem;color:var(--muted);margin-top:10px">Illustrative estimate only. It excludes interest, fees, taxes and legal costs.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="related">
+      <div class="container">
+        <span class="section-label">Similar Opportunities</span>
+        <h2 class="section-title">You may also be interested in.</h2>
+        <div class="related-grid">
+          <article class="property-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=84" alt="Modern terrace"><div class="property-body"><h3>Modern 4-Bedroom Terrace</h3><p>Lekki, Lagos State</p><div class="property-footer"><strong>₦98,000,000</strong><a href="property-details.html">View →</a></div></div></article>
+          <article class="property-card"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=84" alt="Detached bungalow"><div class="property-body"><h3>3-Bedroom Detached Bungalow</h3><p>Orji, Owerri North</p><div class="property-footer"><strong>₦52,000,000</strong><a href="property-details.html">View →</a></div></div></article>
+          <article class="property-card"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=84" alt="Luxury family home"><div class="property-body"><h3>Premium Family Residence</h3><p>New Owerri, Imo State</p><div class="property-footer"><strong>₦145,000,000</strong><a href="property-details.html">View →</a></div></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><img src="candiv-premium-logo.png" alt="CANDIV Real Estate" class="footer-logo"><p>Professional property sales, rentals, land acquisition, inspections, marketing and real-estate advisory services.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="properties.html">Properties</a></li><li><a href="land.html">Land</a></li><li><a href="services.html">Services</a></li><li><a href="agent.html">Agents</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About CANDIV</a></li><li><a href="blog.html">Property Blog</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="book-inspection.html">Book Inspection</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="term.html">Terms of Use</a></li><li><a href="favourites.html">Favourites</a></li><li><a href="client-dashboard.html">Client Dashboard</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> CANDIV Real Estate. All rights reserved.</span><span>Owerri, Imo State, Nigeria · +234 707 146 0320</span></div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <button class="lightbox-prev" id="lightboxPrev">‹</button>
+    <img id="lightboxImage" alt="Property gallery preview">
+    <button class="lightbox-next" id="lightboxNext">›</button>
+  </div>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    const header=document.getElementById('header'),menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks'),backTop=document.getElementById('backTop');
+    window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>55);backTop.classList.toggle('visible',window.scrollY>650)});
+    menuToggle?.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'✕':'☰'});
+    document.querySelectorAll('.nav-links a').forEach(link=>{if(link.getAttribute('href')==='properties.html')link.classList.add('active');link.addEventListener('click',()=>{navLinks.classList.remove('open');if(menuToggle)menuToggle.textContent='☰'})});
+
+    const galleryImages=[...document.querySelectorAll('#gallery img')].map(img=>img.src),lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightboxImage');
+    let galleryIndex=0;
+    function showImage(i){galleryIndex=(i+galleryImages.length)%galleryImages.length;lightboxImage.src=galleryImages[galleryIndex];lightbox.classList.add('open')}
+    document.querySelectorAll('#gallery img').forEach((img,i)=>img.addEventListener('click',()=>showImage(i)));
+    document.getElementById('viewGallery').addEventListener('click',()=>showImage(0));
+    document.getElementById('lightboxClose').addEventListener('click',()=>lightbox.classList.remove('open'));
+    document.getElementById('lightboxPrev').addEventListener('click',()=>showImage(galleryIndex-1));
+    document.getElementById('lightboxNext').addEventListener('click',()=>showImage(galleryIndex+1));
+    lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.classList.remove('open')});
+
+    const saveBtn=document.getElementById('saveProperty');
+    saveBtn.addEventListener('click',()=>{const saved=saveBtn.classList.toggle('saved');saveBtn.textContent=saved?'♥ Property Saved':'♡ Save Property';localStorage.setItem('candivSavedProperty2048',String(saved))});
+    if(localStorage.getItem('candivSavedProperty2048')==='true'){saveBtn.classList.add('saved');saveBtn.textContent='♥ Property Saved'}
+
+    document.getElementById('shareProperty').addEventListener('click',async()=>{if(navigator.share){await navigator.share({title:document.title,url:location.href})}else{await navigator.clipboard.writeText(location.href);alert('Property link copied.')}});
+
+    document.getElementById('inspectionForm').addEventListener('submit',e=>{e.preventDefault();const booking={property:'CND-2048',name:document.getElementById('inspectionName').value,date:document.getElementById('inspectionDate').value,time:document.getElementById('inspectionTime').value};localStorage.setItem('candivInspectionRequest',JSON.stringify(booking));document.getElementById('inspectionStatus').textContent='Inspection request submitted in this demonstration.';e.target.reset()});
+
+    function calculateEstimate(){const price=Number(document.getElementById('calcPrice').value)||0,deposit=Math.min(100,Math.max(0,Number(document.getElementById('calcDeposit').value)||0)),months=Math.max(1,Number(document.getElementById('calcMonths').value)||1);const balance=price*(1-deposit/100);document.getElementById('monthlyEstimate').textContent='₦'+Math.round(balance/months).toLocaleString('en-NG')}
+    ['calcPrice','calcDeposit','calcMonths'].forEach(id=>document.getElementById(id).addEventListener('input',calculateEstimate));calculateEstimate();
+
+    backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>

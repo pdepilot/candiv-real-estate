@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse verified luxury homes, apartments, duplexes, commercial properties and land from CANDIV Real Estate across Nigeria." />
+  <meta name="keywords" content="CANDIV rentals, houses for rent Nigeria, luxury apartments Owerri, rental homes Abuja, Lagos rentals" />
+  <meta name="author" content="CANDIV Real Estate" />
+  <meta name="theme-color" content="#071722" />
+  <title>Rent Property in Nigeria | CANDIV Real Estate</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #071722;
+      --primary-2: #0b2735;
+      --primary-3: #123747;
+      --accent: #d6b46a;
+      --accent-2: #f1d69a;
+      --gold: #c8a96b;
+      --gold-dark: #9d7434;
+      --cream: #f7f4ed;
+      --paper: #fcfbf8;
+      --white: #ffffff;
+      --ink: #17242d;
+      --muted: #6d7a82;
+      --line: rgba(9, 35, 48, 0.13);
+      --shadow: 0 24px 70px rgba(7, 23, 34, 0.14);
+      --container: min(1240px, calc(100% - 40px));
+      --radius: 22px;
+      --transition: 260ms ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.65; overflow-x: hidden; }
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    ul { list-style: none; }
+    .container { width: var(--container); margin-inline: auto; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent; font-weight: 700; transition: var(--transition); white-space: nowrap; }
+    .btn-primary { color: var(--primary); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 35px rgba(214,180,106,.24); }
+    .btn-dark { background: var(--primary); color: var(--white); }
+    .btn-dark:hover { background: var(--primary-3); transform: translateY(-2px); }
+
+    .topbar { background: #031019; color: rgba(255,255,255,.72); font-size: .82rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .topbar-inner { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .topbar-group { display: flex; gap: 22px; flex-wrap: wrap; }
+    .topbar a:hover { color: var(--accent); }
+
+    .header { position: fixed; top: 40px; left: 0; width: 100%; z-index: 1000; transition: var(--transition); background: rgba(5,20,30,.72); backdrop-filter: blur(12px); }
+    .header.scrolled { top: 0; background: rgba(5,20,30,.96); backdrop-filter: blur(18px); box-shadow: 0 15px 45px rgba(0,0,0,.18); }
+    .nav { min-height: 88px; display: grid; grid-template-columns: 230px 1fr auto; align-items: center; gap: 26px; }
+    .brand { display: inline-flex; align-items: center; color: var(--white); min-width: 235px; }
+    .brand-wordmark { line-height: 1; }
+    .brand-name { display: block; font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 600; letter-spacing: .16em; color: #efd592; text-shadow: 0 2px 18px rgba(214,180,106,.15); }
+    .brand-subtitle { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-family: "Manrope", sans-serif; font-size: .56rem; font-weight: 700; letter-spacing: .32em; color: rgba(255,255,255,.74); }
+    .brand-subtitle::before, .brand-subtitle::after { content: ""; height: 1px; width: 18px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .brand-subtitle::after { background: linear-gradient(90deg, var(--gold), transparent); }
+    .nav-links { display: flex; align-items: center; justify-content: center; gap: 28px; }
+    .nav-links a { color: rgba(255,255,255,.88); font-size: .9rem; font-weight: 600; position: relative; padding: 31px 0; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 24px; width: 0; height: 2px; background: var(--accent); transition: var(--transition); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--white); border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); transition: var(--transition); }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-toggle { display: none; }
+
+    .property-hero { min-height: 700px; position: relative; overflow: hidden; color: var(--white); background: var(--primary); }
+    .property-hero-slides { position: absolute; inset: 0; }
+    .property-hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 900ms ease, visibility 900ms ease; background-position: center; background-size: cover; }
+    .property-hero-slide.active { opacity: 1; visibility: visible; z-index: 1; }
+    .property-hero-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2,14,22,.94) 0%, rgba(5,21,31,.76) 45%, rgba(5,21,31,.30) 100%), linear-gradient(0deg, rgba(3,16,25,.76), transparent 52%); z-index: 1; }
+    .property-hero-slide::after { content: ""; position: absolute; inset: -4%; background: inherit; background-position: center; background-size: cover; transform: scale(1.04); transition: transform 7s ease; z-index: 0; }
+    .property-hero-slide.active::after { transform: scale(1.11); }
+    .property-hero-slide:nth-child(1), .property-hero-slide:nth-child(1)::after { background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90"); }
+    .property-hero-slide:nth-child(2), .property-hero-slide:nth-child(2)::after { background-image: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=90"); }
+    .property-hero-slide:nth-child(3), .property-hero-slide:nth-child(3)::after { background-image: url("https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=2200&q=90"); }
+    .property-hero-slide:nth-child(4), .property-hero-slide:nth-child(4)::after { background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90"); }
+    .property-hero-slide:nth-child(5), .property-hero-slide:nth-child(5)::after { background-image: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2200&q=90"); }
+    .property-hero-content { min-height: 700px; position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; padding: 190px 0 118px; max-width: 850px; }
+    .property-hero-content > * { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease, transform 700ms ease; }
+    .property-hero-slide.active .property-hero-content > * { opacity: 1; transform: none; }
+    .property-hero-slide.active .property-hero-content .eyebrow { transition-delay: 150ms; }
+    .property-hero-slide.active .property-hero-content h1 { transition-delay: 260ms; }
+    .property-hero-slide.active .property-hero-content p { transition-delay: 360ms; }
+    .property-hero-slide.active .property-hero-content .hero-actions { transition-delay: 450ms; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: .18em; font-size: .74rem; font-weight: 800; color: var(--accent); }
+    .eyebrow::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+    .property-hero h1 { font-family: "Playfair Display", serif; font-size: clamp(3rem, 6vw, 5.7rem); line-height: 1.02; margin: 14px 0 20px; max-width: 820px; }
+    .property-hero h1 span { color: var(--accent-2); font-style: italic; }
+    .property-hero p { color: rgba(255,255,255,.78); font-size: 1.08rem; max-width: 680px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+    .btn-outline { color: var(--white); border-color: rgba(255,255,255,.42); background: rgba(255,255,255,.04); backdrop-filter: blur(8px); }
+    .btn-outline:hover { color: var(--primary); background: var(--white); border-color: var(--white); }
+    .hero-controls { position: absolute; z-index: 8; right: max(24px, calc((100vw - 1240px)/2)); bottom: 80px; display: flex; align-items: center; gap: 14px; }
+    .hero-arrow { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,.30); color: var(--white); background: rgba(5,20,30,.46); backdrop-filter: blur(10px); transition: var(--transition); }
+    .hero-arrow:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .hero-dots { display: flex; align-items: center; gap: 8px; }
+    .hero-dot { width: 28px; height: 3px; border: 0; background: rgba(255,255,255,.30); position: relative; overflow: hidden; transition: width 280ms ease; }
+    .hero-dot.active { width: 52px; background: rgba(255,255,255,.22); }
+    .hero-dot.active::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: heroProgress 6s linear forwards; }
+    @keyframes heroProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .slide-counter { position: absolute; z-index: 8; left: max(24px, calc((100vw - 1240px)/2)); bottom: 80px; display: flex; align-items: baseline; gap: 9px; font-family: "Manrope", sans-serif; color: rgba(255,255,255,.62); }
+    .slide-counter strong { color: var(--accent-2); font-size: 1.8rem; }
+    .slide-counter span { font-size: .8rem; letter-spacing: .18em; }
+
+    .search-shell { position: relative; z-index: 5; margin-top: -44px; }
+    .search-bar { background: var(--white); padding: 20px; border: 1px solid rgba(214,180,106,.22); box-shadow: var(--shadow); display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) auto; gap: 12px; }
+    .field { border: 1px solid var(--line); padding: 11px 14px; background: #fff; }
+    .field label { display: block; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--gold-dark); margin-bottom: 3px; }
+    .field input, .field select { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); }
+    .search-button { border: 0; min-width: 170px; background: var(--primary); color: var(--white); font-weight: 800; padding: 0 22px; }
+    .search-button:hover { background: var(--primary-3); }
+
+    .properties-section { padding: 80px 0 110px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .toolbar h2 { font-family: "Playfair Display", serif; font-size: clamp(2.2rem, 4vw, 3.7rem); color: var(--primary); line-height: 1.08; }
+    .toolbar p { color: var(--muted); margin-top: 8px; }
+    .toolbar-actions { display: flex; gap: 10px; align-items: center; }
+    .sort-select { min-height: 46px; padding: 0 14px; border: 1px solid var(--line); background: var(--white); color: var(--ink); }
+    .view-btn { width: 46px; height: 46px; border: 1px solid var(--line); background: var(--white); color: var(--primary); }
+    .view-btn.active { background: var(--primary); color: var(--white); }
+
+    .content-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: start; }
+    .filter-panel { position: sticky; top: 112px; padding: 25px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 18px 55px rgba(7,23,34,.08); }
+    .filter-panel h3 { font-family: "Playfair Display", serif; font-size: 1.55rem; margin-bottom: 20px; color: var(--primary); }
+    .filter-group { padding: 18px 0; border-top: 1px solid var(--line); }
+    .filter-group:first-of-type { border-top: 0; padding-top: 0; }
+    .filter-group h4 { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px; }
+    .checkbox { display: flex; align-items: center; gap: 10px; color: var(--muted); margin: 10px 0; font-size: .92rem; }
+    .checkbox input { accent-color: var(--gold-dark); width: 16px; height: 16px; }
+    .filter-panel select { width: 100%; min-height: 45px; border: 1px solid var(--line); padding: 0 11px; background: var(--paper); }
+    .filter-reset { width: 100%; margin-top: 10px; min-height: 45px; border: 1px solid var(--primary); color: var(--primary); background: transparent; font-weight: 700; }
+    .filter-reset:hover { background: var(--primary); color: var(--white); }
+
+    .properties-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+    .properties-grid.list-view { grid-template-columns: 1fr; }
+    .property-card { background: var(--white); border: 1px solid var(--line); overflow: hidden; transition: var(--transition); box-shadow: 0 15px 45px rgba(7,23,34,.07); }
+    .property-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .property-media { position: relative; height: 260px; overflow: hidden; }
+    .property-media img { height: 100%; object-fit: cover; transition: transform 700ms ease; }
+    .property-card:hover .property-media img { transform: scale(1.06); }
+    .badge { position: absolute; top: 18px; left: 18px; padding: 7px 12px; background: rgba(7,23,34,.92); color: var(--white); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    .verified { position: absolute; left: 18px; bottom: 18px; background: rgba(255,255,255,.94); color: var(--primary); padding: 7px 10px; font-size: .72rem; font-weight: 800; }
+    .save-btn { position: absolute; right: 18px; top: 18px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(7,23,34,.55); color: var(--white); font-size: 1.25rem; backdrop-filter: blur(8px); }
+    .save-btn.saved { color: var(--accent-2); border-color: var(--accent); }
+    .property-body { padding: 24px; }
+    .property-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .property-price { font-family: "Manrope", sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .property-type { font-size: .72rem; color: var(--gold-dark); text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    .property-body h3 { font-family: "Playfair Display", serif; font-size: 1.45rem; line-height: 1.25; margin: 10px 0 7px; color: var(--primary); }
+    .property-location { color: var(--muted); font-size: .9rem; }
+    .property-features { display: flex; gap: 18px; flex-wrap: wrap; padding: 18px 0; margin-top: 17px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #53616a; font-size: .86rem; }
+    .property-footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 18px; }
+    .property-footer a { color: var(--gold-dark); font-weight: 800; }
+    .property-footer span { color: var(--muted); font-size: .78rem; }
+    .properties-grid.list-view .property-card { display: grid; grid-template-columns: 38% 1fr; }
+    .properties-grid.list-view .property-media { height: 100%; min-height: 285px; }
+
+    .empty-state { display: none; grid-column: 1/-1; text-align: center; padding: 70px 20px; background: var(--white); border: 1px solid var(--line); }
+    .empty-state.show { display: block; }
+    .empty-state h3 { font-family: "Playfair Display", serif; color: var(--primary); font-size: 2rem; margin-bottom: 8px; }
+    .empty-state p { color: var(--muted); }
+
+    .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 42px; }
+    .pagination button { width: 44px; height: 44px; border: 1px solid var(--line); background: var(--white); color: var(--primary); }
+    .pagination button.active, .pagination button:hover { background: var(--primary); color: var(--white); }
+
+    .cta { padding: 30px 0 100px; }
+    .cta-box { padding: 58px; background: linear-gradient(120deg, rgba(7,23,34,.96), rgba(11,39,53,.94)), url("https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=85") center/cover; color: var(--white); display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .cta-box h2 { font-family: "Playfair Display", serif; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.12; max-width: 720px; }
+
+    .footer { background: #031019; color: rgba(255,255,255,.68); padding: 82px 0 25px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 46px; }
+    .footer-logo { width: 250px; max-height: 150px; object-fit: cover; object-position: center; margin-bottom: 18px; }
+    .footer h4 { color: var(--white); margin-bottom: 18px; font-family: "Manrope", sans-serif; }
+    .footer li { margin: 10px 0; }
+    .footer a:hover { color: var(--accent); }
+    .newsletter { display: flex; margin-top: 18px; }
+    .newsletter input { min-width: 0; flex: 1; min-height: 46px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: var(--white); padding: 0 13px; outline: none; }
+    .newsletter button { width: 48px; border: 0; background: var(--accent); color: var(--primary); font-weight: 800; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.10); margin-top: 55px; padding-top: 24px; font-size: .82rem; }
+
+    .whatsapp, .back-top { position: fixed; right: 22px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; z-index: 950; font-weight: 800; }
+    .whatsapp { bottom: 22px; background: #25d366; color: white; box-shadow: 0 12px 28px rgba(0,0,0,.2); }
+    .back-top { bottom: 82px; border: 0; background: var(--primary); color: var(--white); opacity: 0; pointer-events: none; transform: translateY(8px); transition: var(--transition); }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: none; }
+
+    @media (max-width: 1060px) {
+      .nav { grid-template-columns: 215px 1fr auto; }
+      .nav-links { gap: 17px; }
+      .nav-actions .btn { display: none; }
+      .search-bar { grid-template-columns: repeat(2, 1fr); }
+      .search-button { min-height: 58px; }
+      .content-grid { grid-template-columns: 240px minmax(0,1fr); }
+      .properties-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .topbar { display: none; }
+      .header { top: 0; }
+      .nav { min-height: 78px; grid-template-columns: 1fr auto; }
+      .brand-name { font-size: 1.65rem; }
+      .brand-subtitle { font-size: .5rem; }
+      .nav-links { position: fixed; top: 78px; left: 0; right: 0; background: rgba(5,20,30,.98); padding: 28px 24px 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; transform: translateY(-130%); transition: var(--transition); border-top: 1px solid rgba(255,255,255,.08); }
+      .nav-links.open { transform: none; }
+      .nav-links a { padding: 8px 0; width: 100%; }
+      .nav-links a::after { bottom: 0; }
+      .menu-toggle { display: grid; }
+      .nav-actions .icon-btn:not(.menu-toggle) { display: none; }
+      .property-hero, .property-hero-content { min-height: 620px; }
+      .property-hero-content { padding: 145px 0 115px; }
+      .hero-controls { right: 20px; bottom: 52px; }
+      .slide-counter { left: 20px; bottom: 55px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .filter-panel { position: static; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .cta-box { padding: 42px 30px; align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 620px) {
+      :root { --container: min(100% - 28px, 1240px); }
+      .brand { min-width: auto; }
+      .brand-wordmark { display: none; }
+      .search-bar { grid-template-columns: 1fr; }
+      .search-button { min-height: 54px; }
+      .properties-grid.list-view .property-card { display: block; }
+      .properties-grid.list-view .property-media { min-height: auto; height: 260px; }
+      .toolbar-actions { width: 100%; }
+      .sort-select { flex: 1; min-width: 0; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; }
+      .property-hero h1 { font-size: 3rem; }
+      .hero-controls { gap: 8px; }
+      .hero-arrow { width: 42px; height: 42px; }
+      .hero-dot { width: 18px; }
+      .hero-dot.active { width: 34px; }
+      .slide-counter { display: none; }
+    }
+
+    .buy-guide { padding: 100px 0; background: #fff; }
+    .buy-guide-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:40px; }
+    .buy-step { padding:32px 26px; border:1px solid var(--line); background:var(--paper); min-height:245px; transition:var(--transition); }
+    .buy-step:hover { transform:translateY(-7px); box-shadow:var(--shadow); }
+    .buy-step .step-no { font-family:"Cormorant Garamond",serif; font-size:2.6rem; color:var(--accent); line-height:1; }
+    .buy-step h3 { font-family:"Playfair Display",serif; font-size:1.45rem; margin:20px 0 12px; color:var(--primary); }
+    .buy-step p { color:var(--muted); }
+    .buyer-assurance { padding:80px 0; background:var(--cream); }
+    .assurance-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:center; }
+    .assurance-list { display:grid; gap:16px; margin-top:25px; }
+    .assurance-item { display:flex; gap:14px; align-items:flex-start; }
+    .assurance-item span { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; flex:0 0 34px; background:var(--primary); color:var(--accent); }
+    .assurance-card { padding:40px; background:var(--primary); color:white; box-shadow:var(--shadow); }
+    .assurance-card h3 { font-family:"Playfair Display",serif; font-size:2rem; margin-bottom:14px; }
+    .assurance-card p { color:rgba(255,255,255,.72); margin-bottom:24px; }
+    @media(max-width:900px){.buy-guide-grid{grid-template-columns:repeat(2,1fr)}.assurance-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.buy-guide-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group">
+        <a href="tel:+2347071460320">Call: +234 707 146 0320</a>
+        <a href="mailto:candivgroup@gmail.com">candivgroup@gmail.com</a>
+      </div>
+      <div class="topbar-group">
+        <span>Owerri, Imo State, Nigeria</span>
+        <span>Mon–Sat: 8:00 AM–6:00 PM</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="CANDIV Real Estate homepage">
+        <span class="brand-wordmark"><span class="brand-name">CANDIV</span><span class="brand-subtitle">REAL ESTATE</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="buy.html">Buy</a>
+        <a href="rent.html" class="active">Rent</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#locations">Locations</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="savedCount" aria-label="Saved properties">♡</button>
+        <a class="btn btn-primary" href="index.html#contact">List Your Property</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="property-hero" id="propertyHero" aria-label="Featured CANDIV rental collections">
+      <div class="property-hero-slides" id="propertyHeroSlides">
+        <article class="property-hero-slide active" aria-hidden="false">
+          <div class="container property-hero-content">
+            <span class="eyebrow">Premium homes for rent</span>
+            <h1>Live beautifully in a home that <span>fits your lifestyle.</span></h1>
+            <p>Discover verified apartments, duplexes and private residences available for long-term rent in Nigeria's most desirable neighbourhoods.</p>
+            <div class="hero-actions"><a href="#listings" class="btn btn-primary">Explore Rentals →</a><a href="index.html#contact" class="btn btn-outline">Book an Inspection</a></div>
+          </div>
+        </article>
+        <article class="property-hero-slide" aria-hidden="true">
+          <div class="container property-hero-content">
+            <span class="eyebrow">Luxury apartment living</span>
+            <h1>Refined spaces for <span>modern city living.</span></h1>
+            <p>Explore elegant serviced apartments with premium finishes, secure access and exceptional amenities.</p>
+            <div class="hero-actions"><a href="#listings" class="btn btn-primary">View Apartments →</a><a href="index.html#contact" class="btn btn-outline">Speak With an Agent</a></div>
+          </div>
+        </article>
+        <article class="property-hero-slide" aria-hidden="true">
+          <div class="container property-hero-content">
+            <span class="eyebrow">Executive residences</span>
+            <h1>Private homes designed for <span>comfort and prestige.</span></h1>
+            <p>Choose from spacious duplexes and detached homes suited to families, executives and discerning tenants.</p>
+            <div class="hero-actions"><a href="#listings" class="btn btn-primary">Discover Executive Homes →</a><a href="index.html#contact" class="btn btn-outline">Schedule a Private Tour</a></div>
+          </div>
+        </article>
+        <article class="property-hero-slide" aria-hidden="true">
+          <div class="container property-hero-content">
+            <span class="eyebrow">Commercial rentals</span>
+            <h1>Strategic spaces for <span>ambitious businesses.</span></h1>
+            <p>Find offices, retail spaces and commercial properties positioned for visibility, access and business growth.</p>
+            <div class="hero-actions"><a href="#listings" class="btn btn-primary">View Commercial Rentals →</a><a href="index.html#contact" class="btn btn-outline">Request a Consultation</a></div>
+          </div>
+        </article>
+        <article class="property-hero-slide" aria-hidden="true">
+          <div class="container property-hero-content">
+            <span class="eyebrow">Short-let collection</span>
+            <h1>Flexible stays with <span>hotel-level comfort.</span></h1>
+            <p>Experience fully furnished short-let apartments for business travel, holidays and temporary relocation.</p>
+            <div class="hero-actions"><a href="#listings" class="btn btn-primary">Explore Short-Lets →</a><a href="index.html#contact" class="btn btn-outline">Check Availability</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="hero-controls" aria-label="Property hero carousel controls">
+        <button class="hero-arrow" id="propertyHeroPrev" type="button" aria-label="Previous slide">←</button>
+        <div class="hero-dots" id="propertyHeroDots">
+          <button class="hero-dot active" type="button" aria-label="Show slide 1"></button>
+          <button class="hero-dot" type="button" aria-label="Show slide 2"></button>
+          <button class="hero-dot" type="button" aria-label="Show slide 3"></button>
+          <button class="hero-dot" type="button" aria-label="Show slide 4"></button>
+          <button class="hero-dot" type="button" aria-label="Show slide 5"></button>
+        </div>
+        <button class="hero-arrow" id="propertyHeroNext" type="button" aria-label="Next slide">→</button>
+      </div>
+    </section>
+
+    <div class="search-shell">
+      <form class="container search-bar" id="quickSearch">
+        <div class="field"><label for="keyword">Keyword</label><input id="keyword" type="search" placeholder="Property, area or reference" /></div>
+        <div class="field"><label for="location">Location</label><select id="location"><option value="all">All locations</option><option>Owerri</option><option>Abuja</option><option>Lagos</option><option>Port Harcourt</option><option>Enugu</option><option>Asaba</option></select></div>
+        <div class="field"><label for="type">Property type</label><select id="type"><option value="all">All types</option><option>Duplex</option><option>Apartment</option><option>Land</option><option>Commercial</option><option>Terrace</option><option>Villa</option></select></div>
+        <div class="field"><label for="status">Purpose</label><select id="status"><option value="For Rent" selected>For Rent</option></select></div>
+        <button class="search-button" type="submit">Search Properties</button>
+      </form>
+    </div>
+
+    <section class="properties-section" id="listings">
+      <div class="container">
+        <div class="toolbar">
+          <div><span class="eyebrow">Curated opportunities</span><h2>Premium properties available for rent.</h2><p><span id="resultCount">6</span> verified rental opportunities match your search.</p></div>
+          <div class="toolbar-actions">
+            <select class="sort-select" id="sortSelect" aria-label="Sort properties"><option value="featured">Sort: Featured</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="newest">Newest First</option></select>
+            <button class="view-btn active" id="gridView" aria-label="Grid view">▦</button>
+            <button class="view-btn" id="listView" aria-label="List view">☷</button>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <aside class="filter-panel" aria-label="Property filters">
+            <h3>Refine Search</h3>
+            <div class="filter-group"><h4>Property status</h4><label class="checkbox"><input type="checkbox" name="purpose" value="For Rent" checked /> For Rent</label></div>
+            <div class="filter-group"><h4>Bedrooms</h4><select id="bedrooms"><option value="all">Any bedrooms</option><option value="selfcon">Self-Con</option><option value="1">1 Bedroom</option><option value="2">2+ Bedrooms</option><option value="3">3+ Bedrooms</option><option value="4">4+ Bedrooms</option><option value="5">5+ Bedrooms</option></select></div>
+            <div class="filter-group"><h4>Maximum price</h4><select id="maxPrice"><option value="all">Any price</option><option value="5000000">₦5 million</option><option value="10000000">₦10 million</option><option value="20000000">₦20 million</option><option value="30000000">₦30 million</option></select></div>
+            <div class="filter-group"><h4>Property type</h4><label class="checkbox"><input type="checkbox" name="sideType" value="Duplex" /> Duplex</label><label class="checkbox"><input type="checkbox" name="sideType" value="Apartment" /> Apartment</label><label class="checkbox"><input type="checkbox" name="sideType" value="Terrace" /> Terrace</label><label class="checkbox"><input type="checkbox" name="sideType" value="Commercial" /> Commercial</label></div>
+            <button class="filter-reset" type="button" id="resetFilters">Reset Filters</button>
+          </aside>
+
+          <div>
+            <div class="properties-grid" id="propertiesGrid">
+              <article class="property-card" data-title="Luxury Four Bedroom Duplex" data-location="Owerri" data-type="Duplex" data-status="For Rent" data-price="8500000" data-beds="4" data-order="8"><div class="property-media"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=86" alt="Luxury duplex for rent in Owerri" /><span class="badge">For Rent</span><span class="verified">✓ Verified</span><button class="save-btn" aria-label="Save property">♡</button></div><div class="property-body"><div class="property-topline"><div class="property-price">₦8,500,000 / yr</div><span class="property-type">Duplex</span></div><h3>Luxury Four-Bedroom Duplex</h3><div class="property-location">New Owerri, Imo State</div><div class="property-features"><span>4 Beds</span><span>5 Baths</span><span>420 m²</span><span>3 Cars</span></div><div class="property-footer"><a href="property-details.html">View Details →</a><span>Ref: CND-R201</span></div></div></article>
+              <article class="property-card" data-title="Skyline Three Bedroom Apartment" data-location="Abuja" data-type="Apartment" data-status="For Rent" data-price="12000000" data-beds="3" data-order="7"><div class="property-media"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=86" alt="Luxury apartment for rent in Abuja" /><span class="badge">For Rent</span><span class="verified">✓ Verified</span><button class="save-btn" aria-label="Save property">♡</button></div><div class="property-body"><div class="property-topline"><div class="property-price">₦12,000,000 / yr</div><span class="property-type">Apartment</span></div><h3>Skyline Three-Bedroom Apartment</h3><div class="property-location">Maitama, Abuja</div><div class="property-features"><span>3 Beds</span><span>4 Baths</span><span>280 m²</span><span>2 Cars</span></div><div class="property-footer"><a href="property-details.html">View Details →</a><span>Ref: CND-R202</span></div></div></article>
+              <article class="property-card" data-title="Waterfront Five Bedroom Villa" data-location="Lagos" data-type="Villa" data-status="For Rent" data-price="28000000" data-beds="5" data-order="6"><div class="property-media"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=86" alt="Waterfront villa for rent in Lagos" /><span class="badge">For Rent</span><span class="verified">✓ Verified</span><button class="save-btn" aria-label="Save property">♡</button></div><div class="property-body"><div class="property-topline"><div class="property-price">₦28,000,000 / yr</div><span class="property-type">Villa</span></div><h3>Waterfront Five-Bedroom Villa</h3><div class="property-location">Banana Island, Lagos</div><div class="property-features"><span>5 Beds</span><span>6 Baths</span><span>650 m²</span><span>4 Cars</span></div><div class="property-footer"><a href="property-details.html">View Details →</a><span>Ref: CND-R203</span></div></div></article>
+              <article class="property-card" data-title="Furnished Two Bedroom Short Let" data-location="Port Harcourt" data-type="Apartment" data-status="For Rent" data-price="180000" data-beds="2" data-order="5"><div class="property-media"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=86" alt="Furnished short-let apartment in Port Harcourt" /><span class="badge">Short-Let</span><span class="verified">✓ Verified</span><button class="save-btn" aria-label="Save property">♡</button></div><div class="property-body"><div class="property-topline"><div class="property-price">₦180,000 / week</div><span class="property-type">Apartment</span></div><h3>Furnished Two-Bedroom Short-Let</h3><div class="property-location">GRA, Port Harcourt</div><div class="property-features"><span>2 Beds</span><span>2 Baths</span><span>145 m²</span><span>Serviced</span></div><div class="property-footer"><a href="property-details.html">View Details →</a><span>Ref: CND-R204</span></div></div></article>
+              <article class="property-card" data-title="Executive Office Suite" data-location="Lagos" data-type="Commercial" data-status="For Rent" data-price="15000000" data-beds="0" data-order="4"><div class="property-media"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=86" alt="Executive office suite for rent in Lagos" /><span class="badge">For Rent</span><span class="verified">✓ Verified</span><button class="save-btn" aria-label="Save property">♡</button></div><div class="property-body"><div class="property-topline"><div class="property-price">₦15,000,000 / yr</div><span class="property-type">Commercial</span></div><h3>Executive Office Suite</h3><div class="property-location">Victoria Island, Lagos</div><div class="property-features"><span>Open Plan</span><span>4 Offices</span><span>360 m²</span><span>8 Cars</span></div><div class="property-footer"><a href="property-details.html">View Details →</a><span>Ref: CND-R205</span></div></div></article>
+              <article class="property-card" data-title="Modern Four Bedroom Terrace" data-location="Enugu" data-type="Terrace" data-status="For Rent" data-price="6500000" data-beds="4" data-order="3"><div class="property-media"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=86" alt="Modern terrace for rent in Enugu" /><span class="badge">For Rent</span><span class="verified">✓ Verified</span><button class="save-btn" aria-label="Save property">♡</button></div><div class="property-body"><div class="property-topline"><div class="property-price">₦6,500,000 / yr</div><span class="property-type">Terrace</span></div><h3>Modern Four-Bedroom Terrace</h3><div class="property-location">Independence Layout, Enugu</div><div class="property-features"><span>4 Beds</span><span>5 Baths</span><span>330 m²</span><span>2 Cars</span></div><div class="property-footer"><a href="property-details.html">View Details →</a><span>Ref: CND-R206</span></div></div></article>
+              <article class="property-card" data-title="Serviced Three Bedroom Penthouse" data-location="Abuja" data-type="Apartment" data-status="For Rent" data-price="18000000" data-beds="3" data-order="2"><div class="property-media"><img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=86" alt="Serviced penthouse for rent in Abuja" /><span class="badge">For Rent</span><span class="verified">✓ Verified</span><button class="save-btn" aria-label="Save property">♡</button></div><div class="property-body"><div class="property-topline"><div class="property-price">₦18,000,000 / yr</div><span class="property-type">Penthouse</span></div><h3>Serviced Three-Bedroom Penthouse</h3><div class="property-location">Wuse II, Abuja</div><div class="property-features"><span>3 Beds</span><span>4 Baths</span><span>310 m²</span><span>2 Cars</span></div><div class="property-footer"><a href="property-details.html">View Details →</a><span>Ref: CND-R207</span></div></div></article>
+              <article class="property-card" data-title="Elegant Three Bedroom Bungalow" data-location="Owerri" data-type="Bungalow" data-status="For Rent" data-price="4200000" data-beds="3" data-order="1"><div class="property-media"><img src="https://images.unsplash.com/photo-1600563438938-a9a27216b4f5?auto=format&fit=crop&w=1200&q=86" alt="Elegant bungalow for rent in Owerri" /><span class="badge">For Rent</span><span class="verified">✓ Verified</span><button class="save-btn" aria-label="Save property">♡</button></div><div class="property-body"><div class="property-topline"><div class="property-price">₦4,200,000 / yr</div><span class="property-type">Bungalow</span></div><h3>Elegant Three-Bedroom Bungalow</h3><div class="property-location">World Bank Housing Estate, Owerri</div><div class="property-features"><span>3 Beds</span><span>3 Baths</span><span>250 m²</span><span>2 Cars</span></div><div class="property-footer"><a href="property-details.html">View Details →</a><span>Ref: CND-R208</span></div></div></article>
+              <div class="empty-state" id="emptyState"><h3>No matching properties found.</h3><p>Adjust the filters or reset the search to explore all available listings.</p></div>
+            </div>
+            <div class="pagination"><button class="active">1</button><button>2</button><button>3</button><button aria-label="Next page">→</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="buy-guide">
+      <div class="container">
+        <div class="section-heading center"><span class="eyebrow">A simpler rental journey</span><h2>Find and secure your next home with confidence.</h2><p>Our consultants guide you from property selection through inspection, tenancy review and move-in.</p></div>
+        <div class="guide-grid">
+          <article><span>01</span><h3>Share Your Requirements</h3><p>Tell us your preferred location, property type, budget and move-in timeline.</p></article>
+          <article><span>02</span><h3>Review Verified Options</h3><p>Receive a focused shortlist of suitable homes with clear rental terms.</p></article>
+          <article><span>03</span><h3>Inspect the Property</h3><p>Tour selected properties with a professional CANDIV consultant.</p></article>
+          <article><span>04</span><h3>Complete Your Tenancy</h3><p>Review documentation, confirm payments and move into your new space.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="buyer-assurance">
+      <div class="container assurance-grid">
+        <div><span class="eyebrow">Rent with confidence</span><div class="section-heading"><h2>Professional support before you sign.</h2><p>We help tenants understand the property, neighbourhood, payment structure and tenancy requirements before committing.</p></div><div class="assurance-list"><div class="assurance-item"><span>✓</span><div><strong>Verified rental information</strong><p>Clear property details, rental terms and documentation status.</p></div></div><div class="assurance-item"><span>✓</span><div><strong>Transparent payment guidance</strong><p>Understand rent, service charges, agency fees and other applicable costs.</p></div></div><div class="assurance-item"><span>✓</span><div><strong>Private inspection support</strong><p>Convenient viewing arrangements with a dedicated property consultant.</p></div></div></div></div>
+        <div class="assurance-image"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=86" alt="Luxury rental apartment interior" /></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-box"><h2>Ready to rent your next property?</h2><a href="index.html#contact" class="btn btn-primary">Begin Your Rental Search</a></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><img src="candiv-premium-logo.png" alt="CANDIV Real Estate" class="footer-logo" /><p>Professional real-estate sales, rentals, land acquisition, property management and investment guidance across Nigeria.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="properties.html">Featured Properties</a></li><li><a href="buy.html">Buy a Property</a></li><li><a href="index.html#categories">Rent a Property</a></li><li><a href="index.html#locations">Locations</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="index.html#about">About CANDIV</a></li><li><a href="index.html#services">Our Services</a></li><li><a href="index.html#contact">Book Inspection</a></li><li><a href="index.html#contact">List Your Property</a></li></ul></div>
+      <div><h4>Stay Updated</h4><p>Receive new listings and investment opportunities.</p><form class="newsletter" id="newsletter"><input type="email" placeholder="Email address" required /><button type="submit">→</button></form></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> CANDIV Real Estate. All rights reserved.</span><span>Owerri, Imo State, Nigeria · +234 707 146 0320</span></div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/2347071460320" target="_blank" rel="noopener" aria-label="Chat with CANDIV on WhatsApp">WA</a>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    const header = document.getElementById('header');
+    const backTop = document.getElementById('backTop');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const grid = document.getElementById('propertiesGrid');
+    const allCards = [...document.querySelectorAll('.property-card')];
+    allCards.filter(card => card.dataset.status !== 'For Rent').forEach(card => card.remove());
+    const cards = [...document.querySelectorAll('.property-card')];
+    const emptyState = document.getElementById('emptyState');
+    const resultCount = document.getElementById('resultCount');
+    const buyPageOnly = true;
+
+    const propertyHero = document.getElementById('propertyHero');
+    const heroSlides = [...document.querySelectorAll('.property-hero-slide')];
+    const heroDots = [...document.querySelectorAll('.hero-dot')];
+    const currentSlideLabel = document.getElementById('currentSlide');
+    let heroIndex = 0;
+    let heroTimer;
+    let touchStartX = 0;
+
+    function showHeroSlide(index) {
+      heroIndex = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, position) => {
+        const active = position === heroIndex;
+        slide.classList.toggle('active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      heroDots.forEach((dot, position) => {
+        dot.classList.toggle('active', position === heroIndex);
+        if (position === heroIndex) {
+          dot.style.animation = 'none';
+          void dot.offsetWidth;
+          dot.style.animation = '';
+        }
+      });
+      currentSlideLabel.textContent = String(heroIndex + 1).padStart(2, '0');
+    }
+
+    function startHeroCarousel() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => showHeroSlide(heroIndex + 1), 6000);
+    }
+
+    document.getElementById('propertyHeroPrev').addEventListener('click', () => { showHeroSlide(heroIndex - 1); startHeroCarousel(); });
+    document.getElementById('propertyHeroNext').addEventListener('click', () => { showHeroSlide(heroIndex + 1); startHeroCarousel(); });
+    heroDots.forEach((dot, index) => dot.addEventListener('click', () => { showHeroSlide(index); startHeroCarousel(); }));
+    propertyHero.addEventListener('mouseenter', () => clearInterval(heroTimer));
+    propertyHero.addEventListener('mouseleave', startHeroCarousel);
+    propertyHero.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+    propertyHero.addEventListener('touchend', event => {
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(distance) > 50) showHeroSlide(heroIndex + (distance < 0 ? 1 : -1));
+      startHeroCarousel();
+    }, { passive: true });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { showHeroSlide(heroIndex - 1); startHeroCarousel(); }
+      if (event.key === 'ArrowRight') { showHeroSlide(heroIndex + 1); startHeroCarousel(); }
+    });
+    startHeroCarousel();
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 45);
+      backTop.classList.toggle('visible', window.scrollY > 650);
+    });
+
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const saved = JSON.parse(localStorage.getItem('candivSavedPropertyRefs') || '[]');
+    const savedCount = document.getElementById('savedCount');
+    const updateSavedCount = () => { savedCount.textContent = saved.length ? `♥ ${saved.length}` : '♡'; };
+    cards.forEach(card => {
+      const button = card.querySelector('.save-btn');
+      const ref = card.querySelector('.property-footer span').textContent;
+      if (saved.includes(ref)) { button.classList.add('saved'); button.textContent = '♥'; }
+      button.addEventListener('click', () => {
+        const position = saved.indexOf(ref);
+        if (position >= 0) saved.splice(position, 1); else saved.push(ref);
+        localStorage.setItem('candivSavedPropertyRefs', JSON.stringify(saved));
+        button.classList.toggle('saved');
+        button.textContent = button.classList.contains('saved') ? '♥' : '♡';
+        updateSavedCount();
+      });
+    });
+    updateSavedCount();
+
+    function applyFilters() {
+      const keyword = document.getElementById('keyword').value.trim().toLowerCase();
+      const location = document.getElementById('location').value;
+      const type = document.getElementById('type').value;
+      const status = document.getElementById('status').value;
+      const bedrooms = document.getElementById('bedrooms').value;
+      const maxPrice = document.getElementById('maxPrice').value;
+      const selectedPurposes = [...document.querySelectorAll('input[name="purpose"]:checked')].map(input => input.value);
+      const selectedTypes = [...document.querySelectorAll('input[name="sideType"]:checked')].map(input => input.value);
+      let visible = 0;
+
+      cards.forEach(card => {
+        const text = `${card.dataset.title} ${card.dataset.location} ${card.dataset.type} ${card.textContent}`.toLowerCase();
+        const matchKeyword = !keyword || text.includes(keyword);
+        const matchLocation = location === 'all' || card.dataset.location === location;
+        const matchType = type === 'all' || card.dataset.type === type;
+        const matchStatus = status === 'all' || card.dataset.status === status;
+        const matchBeds = bedrooms === 'all' || (bedrooms === 'selfcon' ? card.dataset.beds === 'selfcon' : bedrooms === '1' ? card.dataset.beds === '1' : Number(card.dataset.beds) >= Number(bedrooms));
+        const matchPrice = maxPrice === 'all' || Number(card.dataset.price) <= Number(maxPrice);
+        const matchPurposeSide = !selectedPurposes.length || selectedPurposes.includes(card.dataset.status);
+        const matchTypeSide = !selectedTypes.length || selectedTypes.includes(card.dataset.type);
+        const show = matchKeyword && matchLocation && matchType && matchStatus && matchBeds && matchPrice && matchPurposeSide && matchTypeSide;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      resultCount.textContent = visible;
+      emptyState.classList.toggle('show', visible === 0);
+    }
+
+    document.getElementById('quickSearch').addEventListener('submit', event => { event.preventDefault(); applyFilters(); });
+    document.querySelectorAll('.filter-panel input, .filter-panel select').forEach(control => control.addEventListener('change', applyFilters));
+    document.getElementById('resetFilters').addEventListener('click', () => {
+      document.getElementById('quickSearch').reset();
+      document.querySelectorAll('.filter-panel input').forEach(input => input.checked = false);
+      document.querySelectorAll('.filter-panel select').forEach(select => select.value = 'all');
+      applyFilters();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', event => {
+      const sorted = [...cards].sort((a, b) => {
+        if (event.target.value === 'price-low') return Number(a.dataset.price) - Number(b.dataset.price);
+        if (event.target.value === 'price-high') return Number(b.dataset.price) - Number(a.dataset.price);
+        if (event.target.value === 'newest') return Number(b.dataset.order) - Number(a.dataset.order);
+        return Number(b.dataset.order) - Number(a.dataset.order);
+      });
+      sorted.forEach(card => grid.insertBefore(card, emptyState));
+    });
+
+    document.getElementById('gridView').addEventListener('click', () => {
+      grid.classList.remove('list-view');
+      document.getElementById('gridView').classList.add('active');
+      document.getElementById('listView').classList.remove('active');
+    });
+    document.getElementById('listView').addEventListener('click', () => {
+      grid.classList.add('list-view');
+      document.getElementById('listView').classList.add('active');
+      document.getElementById('gridView').classList.remove('active');
+    });
+
+    document.getElementById('newsletter').addEventListener('submit', event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button');
+      button.textContent = '✓';
+      event.currentTarget.reset();
+      setTimeout(() => button.textContent = '→', 1800);
+    });
+  </script>
+</body>
+</html>
