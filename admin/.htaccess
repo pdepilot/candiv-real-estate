@@ -1,0 +1,7 @@
+# Property videos can be up to 100MB. These limits apply to the admin portal only.
+<IfModule php_module>
+    php_value upload_max_filesize 128M
+    php_value post_max_size 136M
+    php_value max_input_time 300
+    php_value max_execution_time 300
+</IfModule>
